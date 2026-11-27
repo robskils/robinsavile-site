@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>window.RS_TRACK=(function(){try{var k='rs_notrack',p=location.pathname;if(p==='/notrack/'){if(/[?&]undo=1/.test(location.search))localStorage.removeItem(k);else localStorage.setItem(k,'1');return false;}return localStorage.getItem(k)!=='1';}catch(e){return true;}})();</script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (window.RS_TRACK) {
+      var rsga = document.createElement('script'); rsga.async = true;
+      rsga.src = 'https://www.googletagmanager.com/gtag/js?id=G-L7LTSYQ2SN'; document.head.appendChild(rsga);
+      gtag('js', new Date());
+      gtag('config', 'G-L7LTSYQ2SN');
+    }
+  </script>
+
+  <!-- VisitorTracking -->
+  <script>
+  function init_tracer() {
+     var tracer = new Tracer({
+     websiteId : "a66334e8-405e-4203-87b3-8d2baa83f96e",
+     async : true,
+     debug : false });
+   }
+  if (window.RS_TRACK) {
+    var rsvt = document.createElement('script'); rsvt.async = true; rsvt.defer = true;
+    rsvt.src = 'https://app.visitortracking.com/assets/js/tracer.js'; document.head.appendChild(rsvt);
+  }
+  </script>
+  <title>Not Counted - Robin Savile Watercolours</title>
+  <meta name="robots" content="noindex"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/robinsavile.css"/>
+  <style>
+    .nt { padding-block: clamp(3rem, 7vw, 5rem); max-width: 40rem; }
+    .nt h1 { font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; line-height: 1.05; margin-bottom: 1.5rem; }
+    .nt p { font-size: 1.15rem; line-height: 1.7; color: var(--color-ink-soft); margin-bottom: 1.1rem; }
+    .nt-btns { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+    .nt-btn { display: inline-block; font-family: var(--font-sans); font-size: 1rem; font-weight: 500; padding: 0.85rem 1.6rem; border: 1px solid var(--color-ink); transition: background 0.2s, color 0.2s; }
+    .nt-btn.solid { background: var(--color-ink); color: var(--color-paper); }
+    .nt-btn.solid:hover { background: var(--color-ink-soft); }
+    .nt-btn.line { color: var(--color-ink); }
+    .nt-btn.line:hover { background: var(--color-paper-dark); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="Robin Savile — home">
+        <span class="logo-name">Robin Savile</span>
+        <span class="logo-sub">Watercolours</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/gallery/">Gallery</a>
+        <a href="/exhibitions/">Exhibitions</a>
+        <a href="/prints/">Prints</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="0" y1="2" x2="22" y2="2"/>
+          <line x1="0" y1="8" x2="22" y2="8"/>
+          <line x1="0" y1="14" x2="22" y2="14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="/">Home</a>
+    <a href="/gallery/">Gallery</a>
+    <a href="/exhibitions/">Exhibitions</a>
+    <a href="/prints/">Prints</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="container nt">
+    <div id="nt-off">
+      <h1>Not counted</h1>
+      <p>This browser is no longer counted on robinsavile.com. Google Analytics and Visitor Tracking will not load here, so your own visits stay out of the numbers.</p>
+      <p>Open this page once in every browser and on every device you use. Clearing this browser's site data switches counting back on.</p>
+      <div class="nt-btns">
+        <a class="nt-btn solid" href="/">Go to the home page</a>
+        <a class="nt-btn line" href="/notrack/?undo=1">Count this browser again</a>
+      </div>
+    </div>
+    <div id="nt-on" hidden>
+      <h1>Counted again</h1>
+      <p>This browser is counted again on robinsavile.com. Google Analytics and Visitor Tracking will load as normal on every other page.</p>
+      <div class="nt-btns">
+        <a class="nt-btn solid" href="/notrack/">Stop counting this browser</a>
+        <a class="nt-btn line" href="/">Go to the home page</a>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+if (/[?&]undo=1/.test(location.search)) {
+  document.getElementById('nt-off').hidden = true;
+  document.getElementById('nt-on').hidden = false;
+  document.title = 'Counted Again - Robin Savile Watercolours';
+}
+</script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-name" style="font-family:var(--font-serif)">Robin Savile</div>
+        <p>Quiet watercolours of British landscape — painted slowly, from observation, in the studio and the field.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Visit</h3>
+        <ul>
+          <li><a href="/gallery/">Gallery</a></li>
+          <li><a href="/exhibitions/">Exhibitions</a></li>
+          <li><a href="/prints/">Prints</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact &amp; commissions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Studio</h3>
+        <p>North Yorkshire, United Kingdom</p>
+        <p style="margin-top:0.5rem"><a href="mailto:studio@robinsavile.com">studio@robinsavile.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>&copy; 2026 Robin Savile. All works and images copyright the artist.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/robinsavile.js" defer></script>
+</body>
+</html>
