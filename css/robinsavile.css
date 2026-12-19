@@ -199,8 +199,9 @@ main { padding-top: 4.5rem; }
 }
 .hero-image {
   width: 100%;
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center 55%;
 }
 .hero-caption {
   display: flex;
@@ -241,6 +242,9 @@ main { padding-top: 4.5rem; }
   transition: opacity 0.4s;
 }
 .painting-card:hover .painting-card-img { opacity: 0.88; }
+.grid-2 .painting-card-img {
+  aspect-ratio: 4 / 3;
+}
 .painting-card-title {
   font-family: var(--font-serif);
   font-style: italic;
@@ -308,9 +312,12 @@ main { padding-top: 4.5rem; }
 
 /* ─── Gallery grid ───────────────────────────────────────────── */
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: clamp(1rem, 2.5vw, 2rem);
+  columns: 3 280px;
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+}
+.gallery-grid .painting-card {
+  break-inside: avoid;
+  margin-bottom: clamp(1rem, 2.5vw, 2rem);
 }
 .gallery-filter {
   display: flex;
