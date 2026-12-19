@@ -88,7 +88,8 @@
       <div class="contact-grid">
 
         <div class="fade-up">
-          <form class="contact-form" novalidate>
+          <form class="contact-form" action="/api/contact" method="post" novalidate>
+            <div class="form-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"/></label></div>
             <div class="form-group">
               <label class="form-label" for="name">Your name</label>
               <input class="form-input" type="text" id="name" name="name" autocomplete="name" required/>
@@ -113,6 +114,7 @@
               <label class="form-label" for="message">Message</label>
               <textarea class="form-textarea" id="message" name="message" rows="6" required></textarea>
             </div>
+            <p class="form-error" role="alert" hidden>Your message could not be sent. Please check the form and try again, or email studio@robinsavile.com.</p>
             <button class="btn-submit" type="submit">Send message</button>
           </form>
         </div>

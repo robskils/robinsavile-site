@@ -1,0 +1,18 @@
+# Tiny mailer Worker. The Pages site calls it through a service binding,
+# because Pages Functions cannot use the send_email binding directly.
+# It has no public URL (workers_dev = false, no routes).
+# Deploy: npx wrangler@4.156.0 deploy (from this folder)
+name = "robinsavile-mailer"
+main = "index.js"
+compatibility_date = "2026-05-01"
+workers_dev = false
+
+# Sent from incremento.co (Email Sending already enabled there). Switch FROM_EMAIL to
+# website@robinsavile.com once Email Sending is enabled on robinsavile.com.
+# studio@ lands in the robin@robinsavile.com mailbox via the domain catch-all.
+[vars]
+FROM_EMAIL = "website@incremento.co"
+NOTIFY_TO = "studio@robinsavile.com"
+
+[[send_email]]
+name = "EMAIL"

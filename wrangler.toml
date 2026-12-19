@@ -1,0 +1,14 @@
+name = "robinsavile-site"
+pages_build_output_dir = "."
+compatibility_date = "2026-05-01"
+
+# Contact form messages (schema in schema.sql)
+[[d1_databases]]
+binding = "DB"
+database_name = "robinsavile"
+database_id = "9289b16e-7d59-46d6-a498-2966af394c0f"
+
+# Emails each message to the studio (see mailer/)
+[[services]]
+binding = "MAILER"
+service = "robinsavile-mailer"

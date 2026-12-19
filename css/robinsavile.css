@@ -401,6 +401,9 @@ main { padding-top: 4.5rem; }
 }
 .form-textarea { resize: vertical; min-height: 120px; }
 .form-select { appearance: none; cursor: pointer; background: transparent; }
+.form-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { font-size: 1rem; line-height: 1.5; color: #8a2f1f; }
+.btn-submit:disabled { opacity: 0.6; cursor: default; }
 .btn-submit {
   align-self: flex-start;
   margin-top: 0.5rem;
@@ -436,6 +439,39 @@ main { padding-top: 4.5rem; }
   color: var(--color-muted);
   line-height: 2;
 }
+
+/* ─── Thank you ──────────────────────────────────────────────── */
+.thanks { max-width: 38rem; }
+.thanks-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+.thanks-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 2.5rem;
+}
+.btn-link {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.btn-link:hover { background: var(--color-ink-soft); }
+.btn-link-quiet {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+}
+.btn-link-quiet:hover { background: var(--color-paper-dark); }
 
 /* ─── Footer ─────────────────────────────────────────────────── */
 .site-footer {

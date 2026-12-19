@@ -42,13 +42,34 @@ if (filterBtns.length) {
   });
 }
 
-// Contact form
+// Contact form: send, then go to the thank-you page
 const contactForm = document.querySelector('.contact-form');
-if (contactForm) {
-  contactForm.addEventListener('submit', e => {
+if (contactForm && window.fetch) {
+  contactForm.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = contactForm.querySelector('.btn-submit');
-    btn.textContent = 'Message sent';
+    const err = contactForm.querySelector('.form-error');
+    err.hidden = true;
+    const data = Object.fromEntries(new FormData(contactForm));
+    if (!data.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) || !data.message.trim()) {
+      err.hidden = false;
+      return;
+    }
+    const label = btn.textContent;
     btn.disabled = true;
+    btn.textContent = 'Sending';
+    try {
+      const res = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(res.status);
+      window.location.assign('/thank-you/');
+    } catch {
+      btn.disabled = false;
+      btn.textContent = label;
+      err.hidden = false;
+    }
   });
 }
