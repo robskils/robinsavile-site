@@ -81,18 +81,18 @@ ul { list-style: none; }
 .logo {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.25rem;
 }
 .logo-name {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1.75rem;
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 1;
   color: var(--color-ink);
 }
 .logo-sub {
-  font-size: 0.5rem;
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.35em;
   text-transform: uppercase;
