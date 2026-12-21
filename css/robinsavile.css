@@ -1,4 +1,4 @@
-/* Robin Savile — Watercolours */
+/* Robin Savile Art */
 
 /* ─── Design Tokens ─────────────────────────────────────────── */
 :root {
@@ -80,8 +80,8 @@ ul { list-style: none; }
 
 .logo {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  align-items: center;
+  white-space: nowrap;
 }
 .logo-name {
   font-family: var(--font-serif);
