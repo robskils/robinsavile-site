@@ -7,11 +7,9 @@ main = "index.js"
 compatibility_date = "2026-05-01"
 workers_dev = false
 
-# Sent from incremento.co (Email Sending already enabled there). Switch FROM_EMAIL to
-# website@robinsavile.com once Email Sending is enabled on robinsavile.com.
-# studio@ lands in the robin@robinsavile.com mailbox via the domain catch-all.
+# Sends and receives on its own domain (Email Sending enabled on robinsavile.com).
 [vars]
-FROM_EMAIL = "website@incremento.co"
+FROM_EMAIL = "contact@robinsavile.com"
 NOTIFY_TO = "studio@robinsavile.com"
 
 [[send_email]]
