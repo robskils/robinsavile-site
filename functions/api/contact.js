@@ -7,6 +7,7 @@
 //     see mailer/), since Pages Functions cannot use send_email
 // Accepts JSON (the page's script) or an ordinary form post (no JavaScript); the form post is
 // sent on to /thank-you/.
+import { isBot } from '../_form-check.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const isEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && s.length <= 254;
@@ -29,6 +30,7 @@ export async function onRequestPost({ request, env }) {
   catch { return json({ error: 'bad_request' }, 400); }
   const done = () => (isJson ? json({ ok: true }) : Response.redirect(new URL('/thank-you/', request.url).toString(), 303));
   if (d.website) return done(); // honeypot
+  if (await isBot(request, env, d)) return isJson ? json({ error: 'check' }, 403) : Response.redirect(new URL('/contact/?error=1', request.url).toString(), 303);
 
   const r = {
     name: clip(d.name, 120),
